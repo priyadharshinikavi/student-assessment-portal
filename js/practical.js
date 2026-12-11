@@ -5,6 +5,7 @@ let currentSubject = null;
 let taskData = null;
 let timer = null;
 let submitModal = null;
+let isPracticalSubmitting = false;
 
 const PRACTICAL_DURATION_MINS = 90;
 
@@ -36,10 +37,14 @@ function initPracticalSetup() {
     document.getElementById('navBrand').textContent = `${currentSubject} Practical Task`;
     document.getElementById('studentInfo').textContent = `${currentUser.name} (Roll: ${currentUser.rollNumber})`;
     
-    // Load Data
+    // Load Data (supports per-set objects like Frontend, or single task object like Data Analyst)
     const dataObjName = currentSubject.toLowerCase() + 'Practical';
-    if (window[dataObjName] && window[dataObjName][`set${currentUser.assignedSet}`]) {
-        taskData = window[dataObjName][`set${currentUser.assignedSet}`];
+    const practicalSource = window[dataObjName];
+    if (practicalSource && practicalSource[`set${currentUser.assignedSet}`]) {
+        taskData = practicalSource[`set${currentUser.assignedSet}`];
+        renderTaskDetails();
+    } else if (practicalSource && practicalSource.title) {
+        taskData = practicalSource;
         renderTaskDetails();
     } else {
         alert("Practical task data missing for " + currentSubject + " Set " + currentUser.assignedSet);
@@ -122,7 +127,8 @@ function renderTaskDetails() {
     const reqList = document.getElementById('reqList');
     reqList.innerHTML = '';
     
-    taskData.requirements.forEach(req => {
+    const reqs = taskData.requirements || taskData.tasks || [];
+    reqs.forEach(req => {
         const li = document.createElement('li');
         li.className = 'list-group-item px-0 text-sm';
         li.innerHTML = `<i class="bi bi-square text-muted me-2"></i> ${req}`;
@@ -149,8 +155,11 @@ function saveCodeLocally() {
 }
 
 function submitPractical() {
+    if (isPracticalSubmitting) return;
+    isPracticalSubmitting = true;
+
     if (timer) timer.stop();
-    submitModal.hide();
+    if (submitModal) submitModal.hide();
     saveCodeLocally();
     
     // Update progress

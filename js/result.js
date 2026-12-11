@@ -83,8 +83,10 @@ function renderReview(evaluationArray) {
             codeHtml = `<div class="bg-dark text-light p-3 rounded mb-3 font-monospace small" style="white-space: pre-wrap;">${escapedCode}</div>`;
         }
         
+        const questionEscaped = (item.questionText || '').replace(/</g, "&lt;").replace(/>/g, "&gt;");
         const studentAnsEscaped = item.studentAnswer ? item.studentAnswer.replace(/</g, "&lt;").replace(/>/g, "&gt;") : '<em>Not Answered</em>';
-        const correctAnsEscaped = item.correctAnswer.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const correctAnsEscaped = (item.correctAnswer || '').replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const explanationEscaped = item.explanation ? item.explanation.replace(/</g, "&lt;").replace(/>/g, "&gt;") : '';
         
         card.innerHTML = `
             <div class="card-header ${item.isCorrect ? 'bg-success text-white' : 'bg-danger text-white'}">
@@ -92,7 +94,7 @@ function renderReview(evaluationArray) {
                 <span class="float-end"><i class="bi ${item.isCorrect ? 'bi-check-circle-fill' : 'bi-x-circle-fill'}"></i> ${item.isCorrect ? 'Correct' : 'Wrong'}</span>
             </div>
             <div class="card-body">
-                <p class="fs-5">${item.questionText}</p>
+                <p class="fs-5">${questionEscaped}</p>
                 ${codeHtml}
                 
                 <div class="row mt-3">
@@ -110,9 +112,9 @@ function renderReview(evaluationArray) {
                     </div>
                 </div>
                 
-                ${item.explanation ? `
+                ${explanationEscaped ? `
                 <div class="alert alert-info mt-3 mb-0">
-                    <strong>Explanation:</strong> ${item.explanation}
+                    <strong>Explanation:</strong> ${explanationEscaped}
                 </div>` : ''}
             </div>
         `;

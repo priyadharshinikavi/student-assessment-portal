@@ -64,7 +64,7 @@
         <div class="cert-body">This is to certify that</div>
         <div class="cert-name" id="certStudentName">Student Name</div>
         <div class="cert-body">Roll Number: <strong id="certRollNum"></strong></div>
-        <div class="cert-body px-5">
+        <div class="cert-body px-5" id="certCourseBody">
             Has successfully completed the <strong>Frontend Development Assessment</strong> program, including all technical assessments and practical evaluations for HTML, CSS, Bootstrap, JavaScript, and jQuery.
         </div>
         
@@ -98,6 +98,11 @@
             
             document.getElementById('certStudentName').textContent = user.name;
             document.getElementById('certRollNum').textContent = user.rollNumber;
+
+            if (user.course === 'data_analyst') {
+                document.getElementById('certCourseBody').innerHTML =
+                    'Has successfully completed the <strong>Data Analyst Assessment</strong> program, including all technical assessments and practical evaluations for NumPy and Pandas.';
+            }
             
             const d = new Date();
             document.getElementById('certDate').textContent = d.toLocaleDateString();

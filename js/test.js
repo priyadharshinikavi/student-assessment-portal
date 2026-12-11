@@ -184,7 +184,7 @@ function initTestSetup() {
     });
 
     document.getElementById('btnSubmitTest').addEventListener('click', prepareSubmit);
-    document.getElementById('confirmSubmitBtn').addEventListener('click', submitTest);
+    document.getElementById('confirmSubmitBtn').addEventListener('click', () => submitTest(false));
 }
 
 function loadQuestions(setNum, callback) {
